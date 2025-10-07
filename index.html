@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appreciation Labels SWC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:wght@400;600;700&family=Lora:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Noto+Sans:wght@400;700;900&family=Noto+Serif:wght@400;700&family=Source+Serif+4:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Appreciation Labels SWC</h1>
+    <p>Create printable A4 appreciation labels with live preview, crop marks and PDF export.</p>
+  </header>
+
+  <main class="app-shell">
+    <section class="controls">
+      <div class="control-row">
+        <label for="blockInput">Type one or many four line blocks. Separate blocks with a blank row.</label>
+        <textarea id="blockInput" rows="8" placeholder="In Appreciation&#10;Recipient Name&#10;Centre or Organisation Name&#10;3&lt;sup&gt;rd&lt;/sup&gt; October 2025&#10;&#10;In Appreciation&#10;Another Recipient&#10;Centre&#10;3&lt;sup&gt;rd&lt;/sup&gt; October 2025"></textarea>
+        <small>You may use &lt;sup&gt; or &lt;sub&gt; in line two and line four. Leave an empty line between blocks.</small>
+      </div>
+
+      <details class="advanced" open>
+        <summary>Fine controls</summary>
+        <div class="grid-2">
+          <div class="control-row">
+            <label for="fontSize">Base font size</label>
+            <input type="range" id="fontSize" min="10" max="40" step="1" value="18" />
+            <output id="fontSizeOut">18 px</output>
+          </div>
+
+          <div class="control-row">
+            <label for="labelsPerPage">Labels per A4 page</label>
+            <select id="labelsPerPage">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="datePick">Choose a date</label>
+            <input type="date" id="datePick" />
+            <button id="todayBtn" class="btn">Use today</button>
+          </div>
+
+          <div class="control-row">
+            <label for="marginLR">Side margin per label</label>
+            <input type="range" id="marginLR" min="0" max="20" step="1" value="10" />
+            <output id="marginLROut">10 mm</output>
+          </div>
+
+          <div class="control-row">
+            <label for="lineWidth">Line length inside the card</label>
+            <input type="range" id="lineWidth" min="40" max="100" step="1" value="60" />
+            <output id="lineWidthOut">60 percent</output>
+          </div>
+
+          <div class="control-row">
+            <label for="lhAll">Line height multiplier</label>
+            <input type="range" id="lhAll" min="1.0" max="2.0" step="0.05" value="1.2" />
+            <output id="lhAllOut">1.20</output>
+          </div>
+
+          <div class="control-row">
+            <label for="gapY">Vertical spacing between elements</label>
+            <input type="range" id="gapY" min="0" max="20" step="1" value="8" />
+            <output id="gapYOut">8 mm</output>
+          </div>
+
+          <div class="control-row">
+            <label for="fontFamily">Font family</label>
+            <select id="fontFamily">
+              <option value="Inter, system-ui, Arial, sans-serif">Inter</option>
+              <option value="'Noto Sans', Inter, Arial, sans-serif">Noto Sans</option>
+              <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+              <option value="'Lora', Georgia, serif">Lora</option>
+              <option value="'Libre Baskerville', Georgia, serif">Libre Baskerville</option>
+              <option value="'Source Serif 4', Georgia, serif">Source Serif</option>
+              <option value="'Noto Serif', Georgia, serif">Noto Serif</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label>Glow edge colours</label>
+            <div class="grid-2 compact">
+              <div><input type="color" id="edgeStart" value="#7a5cff" /></div>
+              <div><input type="color" id="edgeEnd" value="#00d1ff" /></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label for="csvInput">Batch from CSV optional</label>
+            <input type="file" id="csvInput" accept=".csv" />
+            <small>Supported headers: name, centre, date or line1, line2, line3, line4. Uploaded rows will replace the textarea content as multiple blocks.</small>
+          </div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="downloadPdf" class="btn glow">Download A4 PDF</button>
+      </div>
+    </section>
+
+    <section class="canvas">
+      <div id="pagesContainer" class="pages"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Print at one hundred percent scale with no extra margins. This layout is fixed to A4.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
