@@ -33,7 +33,11 @@ function formatDateISOtoPretty(d){
 }
 
 // seed default block
-const todayISO = new Date().toISOString().slice(0,10);
+function localDate() {
+  const d = new Date();
+  return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+}
+const todayISO = localDate();
 dom.datePick.value = todayISO;
 const todayPretty = formatDateISOtoPretty(todayISO);
 dom.block.value = [
@@ -157,7 +161,7 @@ function render(){
 });
 
 dom.todayBtn.addEventListener('click', () => {
-  dom.datePick.value = new Date().toISOString().slice(0,10);
+  dom.datePick.value = localDate();
   // update only the last line of each block to today's formatted date
   const blocks = splitToBlocks(dom.block.value);
   const updated = blocks.map(b => {

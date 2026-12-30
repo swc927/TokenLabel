@@ -10,3 +10,7 @@ You can include `<sup>` or `<sub>` in the recipient line and the date line. Exam
 
 ## Tech
 Vanilla HTML, CSS and JavaScript. For export it uses html2canvas and jsPDF from a CDN.
+
+## Tool update
+
+Set the default and Today button to the local date even near midnight.
